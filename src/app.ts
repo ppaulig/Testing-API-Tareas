@@ -1,7 +1,6 @@
-import express from 'express';
+import express, { Request, Response } from 'express';
 import cors from 'cors';
-import taskRoute from './routes/task.routes';
-
+//import taskRoute from './routes/task.routes';
 
 class Server {
     public app: express.Application;
@@ -20,7 +19,10 @@ class Server {
     }
 
     routes(){
-         this.app.use("/tasks",taskRoute);
+        this.app.get('/health', (req: Request, res: Response) => {
+            res.status(200).json({ message: 'API funcionando correctamente' });
+        });
+        //this.app.use("/tasks",taskRoute);
         // this.app.use( "/categories",categoryRoute);
         // this.app.use("/products",productRouote)
         // this.app.use("/restart",restartRoute);
