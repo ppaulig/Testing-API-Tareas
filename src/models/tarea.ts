@@ -1,14 +1,11 @@
 export class Tarea {
-// Atributo de clase
-    protected static contadorId = 0;
 // Atributos de instancia
-    protected id:number;
+    protected id = 0;
     protected titulo:string;
     protected descripcion:string;
     protected completada:boolean;
 
     constructor(titulo:string, descripcion:string, completada?:boolean){
-        this.id = ++Tarea.contadorId;
         this.titulo = titulo;
         this.descripcion = descripcion
         if (completada){
@@ -31,6 +28,9 @@ export class Tarea {
         return this.completada;
     }
 
+    establecerId(id:number){
+        this.id = id;
+    }
     modificarTitulo(titulo:string):void {
         this.titulo = titulo;
     }
