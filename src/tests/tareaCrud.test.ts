@@ -1,5 +1,5 @@
 import { test, describe, expect, beforeEach} from "vitest"
-import { TareaCrud } from "../models/imlpementations/tareaCrudMock"
+import { TareaCrudMock } from "../models/implementations/tareaCrudMock"
 import { Tarea } from "../models/tarea";
 
 describe("Prueba TDD para la clase TaskCrud", () => {
@@ -8,9 +8,9 @@ describe("Prueba TDD para la clase TaskCrud", () => {
 // Crear los dos objetos Tarea de prueba dentro del beforEach.
 // Hacer la implementacion minima VERDE.
 
-    let tareaCrud:TareaCrud;
+    let tareaCrud:TareaCrudMock;
     beforeEach(() => {
-        tareaCrud = new TareaCrud()
+        tareaCrud = new TareaCrudMock()
     })
 
     test("Agregar nuevas tareas", () => {
@@ -21,9 +21,9 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         tareaCrud.agregarTarea(tarea1);
         tareaCrud.agregarTarea(tarea2);
         // Assert
-        expect(tareaCrud.obtenerTarea(tarea1.obtenerId())).toEqual(tarea1);
+        expect(tareaCrud.obtenerTareaPorId(tarea1.obtenerId())).toEqual(tarea1);
         expect(tarea1.obtenerId()).toBe(1);
-        expect(tareaCrud.obtenerTarea(tarea2.obtenerId())).toEqual(tarea2);
+        expect(tareaCrud.obtenerTareaPorId(tarea2.obtenerId())).toEqual(tarea2);
         expect(tarea2.obtenerId()).toBe(2);
     })
 
@@ -44,7 +44,7 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         tareaCrud.agregarTarea(new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola."))
         tareaCrud.agregarTarea(new Tarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero"))
         // Act
-        const tarea = tareaCrud.obtenerTarea("Limpiar la casa");
+        const tarea = tareaCrud.obtenerTareaPorTitulo("Limpiar la casa");
         // Assert
         expect(tarea!.obtenerId()).toBe(2);
         expect(tarea!.obtenerTitulo).toEqual("Limpiar la casa");
@@ -62,7 +62,7 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         expect(arregloTareas1.length).toBe(2);
         expect(arregloTareas2.length).toBe(1);
         expect(arregloTareas2[0]!.obtenerTitulo).toEqual("Limpiar la casa");
-        expect(tareaCrud.obtenerTarea(1)).toBeFalsy;
+        expect(tareaCrud.obtenerTareaPorId(1)).toBeFalsy;
     })
 
     test("Modificar tarea por id", () => {
@@ -71,9 +71,9 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         // Act
         tareaCrud.modificarTarea(1, "Nuevo titulo");
         // Assert
-        expect(tareaCrud.obtenerTarea("Ir al supermercado")).toBeFalsy;
-        expect((tareaCrud.obtenerTarea("Nuevo titulo"))!.obtenerId).toBe(1);
-        expect((tareaCrud.obtenerTarea(1))!.obtenerTitulo).toEqual("Nuevo titulo");
+        expect(tareaCrud.obtenerTareaPorTitulo("Ir al supermercado")).toBeFalsy;
+        expect((tareaCrud.obtenerTareaPorTitulo("Nuevo titulo"))!.obtenerId).toBe(1);
+        expect((tareaCrud.obtenerTareaPorId(1))!.obtenerTitulo).toEqual("Nuevo titulo");
     })
 
 })

@@ -11,15 +11,16 @@ export class TareaCrudMock implements TareaCrudInterface{
         this.id = 0
     }
 
+    obtenerTareaPorId(id: number): Tarea | undefined {
+        throw new Error("Method not implemented.")
+    }
+    obtenerTareaPorTitulo(titulo: string): Tarea | undefined {
+        throw new Error("Method not implemented.")
+    }
     agregarTarea(tarea: Tarea): void {
         throw new Error("Method not implemented.")
     }
     obtenerTareas(): Tarea[] {
-        throw new Error("Method not implemented.")
-    }
-    obtenerTarea(id: number): Tarea | undefined
-    obtenerTarea(titulo: string): Tarea | undefined
-    obtenerTarea(titulo: unknown): Tarea | undefined {
         throw new Error("Method not implemented.")
     }
     eliminarTarea(id: number): void {
@@ -29,3 +30,5 @@ export class TareaCrudMock implements TareaCrudInterface{
         throw new Error("Method not implemented.")
     }
 }
+
+export default new TareaCrudMock();
