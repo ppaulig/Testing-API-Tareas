@@ -1,5 +1,5 @@
 import { test, describe, expect, beforeEach} from "vitest"
-import { TareaCrud } from "../models/tareaCrud"
+import { TareaCrud } from "../models/imlpementations/tareaCrudMock"
 import { Tarea } from "../models/tarea";
 
 describe("Prueba TDD para la clase TaskCrud", () => {
