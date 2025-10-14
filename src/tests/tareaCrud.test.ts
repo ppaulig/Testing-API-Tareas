@@ -14,23 +14,19 @@ describe("Prueba TDD para la clase TaskCrud", () => {
     })
 
     test("Agregar nuevas tareas", () => {
-        // Arrange
-        const tarea1 = new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
-        const tarea2 = new Tarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
+//ARREGLAR ESTE TEST
         // Act
-        tareaCrud.agregarTarea(tarea1);
-        tareaCrud.agregarTarea(tarea2);
+        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
+        tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
         // Assert
-        expect(tareaCrud.obtenerTareaPorId(tarea1.obtenerId())).toEqual(tarea1);
-        expect(tarea1.obtenerId()).toBe(1);
-        expect(tareaCrud.obtenerTareaPorId(tarea2.obtenerId())).toEqual(tarea2);
-        expect(tarea2.obtenerId()).toBe(2);
+        expect((tareaCrud.obtenerTareaPorId(1))?.obtenerTitulo).toEqual("Ir al supermercado");
+        expect((tareaCrud.obtenerTareaPorId(2))?.obtenerTitulo).toEqual("Limpiar la casa");
     })
 
     test("Obtener todas las tareas", () => {
         // Arrange
-        tareaCrud.agregarTarea(new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola."))
-        tareaCrud.agregarTarea(new Tarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero"))
+        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
+        tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
         // Act
         const arregloTareas = tareaCrud.obtenerTareas();
         // Assert
@@ -41,8 +37,8 @@ describe("Prueba TDD para la clase TaskCrud", () => {
 
     test("Obtener tarea por el titulo", () => {
         // Arrange
-        tareaCrud.agregarTarea(new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola."))
-        tareaCrud.agregarTarea(new Tarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero"))
+        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
+        tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
         // Act
         const tarea = tareaCrud.obtenerTareaPorTitulo("Limpiar la casa");
         // Assert
@@ -52,8 +48,8 @@ describe("Prueba TDD para la clase TaskCrud", () => {
 
     test("Eliminar tarea por id", () => {
         // Arrange
-        tareaCrud.agregarTarea(new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola."))
-        tareaCrud.agregarTarea(new Tarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero"))
+        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
+        tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
         const arregloTareas1 = tareaCrud.obtenerTareas(); 
         // Act
         tareaCrud.eliminarTarea(1); // Debe eliminar la tarea del supermercado
@@ -67,7 +63,7 @@ describe("Prueba TDD para la clase TaskCrud", () => {
 
     test("Modificar tarea por id", () => {
         // Arrange
-        tareaCrud.agregarTarea(new Tarea("Ir al supermercado", "Comprar ingredientes para una pastafrola."))
+        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
         // Act
         tareaCrud.modificarTarea(1, "Nuevo titulo");
         // Assert

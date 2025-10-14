@@ -10,14 +10,13 @@ export class TareaCrudMock implements TareaCrudInterface{
         this.tareas = []
         this.id = 0
     }
-
     obtenerTareaPorId(id: number): Tarea | undefined {
         throw new Error("Method not implemented.")
     }
     obtenerTareaPorTitulo(titulo: string): Tarea | undefined {
         throw new Error("Method not implemented.")
     }
-    agregarTarea(tarea: Tarea): void {
+    agregarTarea(titulo:string, descripcion:string, completada?:boolean): void {
         throw new Error("Method not implemented.")
     }
     obtenerTareas(): Tarea[] {

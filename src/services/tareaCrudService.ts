@@ -1,11 +1,12 @@
 import { Tarea } from "../models/tarea";
 import { TareaCrudInterface } from "../models/interfaces/tareaCrudInterface";
 import TareaCrud from "../models/implementations/tareaCrudMock";
+import { T } from "vitest/dist/chunks/reporters.d.BFLkQcL6.js";
 
 class TareaService implements TareaCrudInterface {
 
-    agregarTarea(tarea: Tarea): void {
-        TareaCrud.agregarTarea(tarea);
+    agregarTarea(titulo:string, descripcion:string, completada?:boolean): void {
+        TareaCrud.agregarTarea(titulo, descripcion, completada);
     }
 
     obtenerTareaPorId(id: number): Tarea | undefined {
