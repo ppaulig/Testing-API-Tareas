@@ -17,8 +17,8 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
         tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
         // Assert
-        expect((tareaCrud.obtenerTareaPorId(1))?.obtenerTitulo).toEqual("Ir al supermercado");
-        expect((tareaCrud.obtenerTareaPorId(2))?.obtenerTitulo).toEqual("Limpiar la casa");
+        expect((tareaCrud.obtenerTareaPorId(1))?.obtenerTitulo()).toEqual("Ir al supermercado");
+        expect((tareaCrud.obtenerTareaPorId(2))?.obtenerTitulo()).toEqual("Limpiar la casa");
     })
 
     test("Obtener todas las tareas", () => {
@@ -30,7 +30,7 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         // Assert
         expect(arregloTareas.length).toBe(2);
         expect(arregloTareas[1]!.obtenerId()).toBe(2);
-        expect(arregloTareas[0]!.obtenerTitulo).toEqual("Ir al supermercado");
+        expect(arregloTareas[0]!.obtenerTitulo()).toEqual("Ir al supermercado");
     })
 
     test("Obtener tarea por el titulo", () => {
@@ -41,22 +41,22 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         const tarea = tareaCrud.obtenerTareaPorTitulo("Limpiar la casa");
         // Assert
         expect(tarea!.obtenerId()).toBe(2);
-        expect(tarea!.obtenerTitulo).toEqual("Limpiar la casa");
+        expect(tarea!.obtenerTitulo()).toEqual("Limpiar la casa");
     })
 
     test("Eliminar tarea por id", () => {
         // Arrange
         tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
         tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
-        const arregloTareas1 = tareaCrud.obtenerTareas(); 
+        const arregloTareas1 = [ ... tareaCrud.obtenerTareas()]; 
         // Act
         tareaCrud.eliminarTarea(1); // Debe eliminar la tarea del supermercado
         const arregloTareas2 = tareaCrud.obtenerTareas();
         // Assert
         expect(arregloTareas1.length).toBe(2);
         expect(arregloTareas2.length).toBe(1);
-        expect(arregloTareas2[0]!.obtenerTitulo).toEqual("Limpiar la casa");
-        expect(tareaCrud.obtenerTareaPorId(1)).toBeFalsy;
+        expect(arregloTareas2[0]!.obtenerTitulo()).toEqual("Limpiar la casa");
+        expect(tareaCrud.obtenerTareaPorId(1)).toBeFalsy();
     })
 
     test("Modificar tarea por id", () => {
@@ -65,9 +65,9 @@ describe("Prueba TDD para la clase TaskCrud", () => {
         // Act
         tareaCrud.modificarTarea(1, "Nuevo titulo");
         // Assert
-        expect(tareaCrud.obtenerTareaPorTitulo("Ir al supermercado")).toBeFalsy;
-        expect((tareaCrud.obtenerTareaPorTitulo("Nuevo titulo"))!.obtenerId).toBe(1);
-        expect((tareaCrud.obtenerTareaPorId(1))!.obtenerTitulo).toEqual("Nuevo titulo");
+        expect(tareaCrud.obtenerTareaPorTitulo("Ir al supermercado")).toBeFalsy();
+        expect((tareaCrud.obtenerTareaPorTitulo("Nuevo titulo"))!.obtenerId()).toBe(1);
+        expect((tareaCrud.obtenerTareaPorId(1))!.obtenerTitulo()).toEqual("Nuevo titulo");
     })
 
 })

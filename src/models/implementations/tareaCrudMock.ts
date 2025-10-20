@@ -3,29 +3,54 @@ import { TareaCrudInterface } from "../interfaces/tareaCrudInterface"
 
 export class TareaCrudMock implements TareaCrudInterface{
     protected tareas:Tarea[]
-    protected id:number
+    protected ultimoId:number
 
     constructor(){
-        this.tareas = []
-        this.id = 0
+        this.tareas = [] 
+        this.ultimoId = 0
     }
+
     obtenerTareaPorId(id: number): Tarea | undefined {
-        throw new Error("Method not implemented.")
+        return this.tareas.find( (tarea:Tarea) => tarea.obtenerId() === id);
     }
+
     obtenerTareaPorTitulo(titulo: string): Tarea | undefined {
-        throw new Error("Method not implemented.")
+        return this.tareas.find( (tarea:Tarea) => (tarea.obtenerTitulo()).toLowerCase() === titulo.toLowerCase());
     }
+
     agregarTarea(titulo:string, descripcion:string, completada?:boolean): void {
-        throw new Error("Method not implemented.")
+        const nuevaTarea = new Tarea(titulo, descripcion, completada);
+        this.ultimoId++;
+        nuevaTarea.establecerId(this.ultimoId);
+        this.tareas.push(nuevaTarea);
     }
+
     obtenerTareas(): Tarea[] {
-        throw new Error("Method not implemented.")
+        return this.tareas;
     }
+
     eliminarTarea(id: number): void {
-        throw new Error("Method not implemented.")
+        const indiceTarea = this.tareas.findIndex((tarea:Tarea) => tarea.obtenerId() == id);
+        if (indiceTarea == -1) {
+            throw new Error("No existe una tarea con el ID ingresado.")
+        }
+        this.tareas.splice(indiceTarea, 1);
     }
+
     modificarTarea(id: number, titulo?: string, descripcion?: string, completada?: boolean): void {
-        throw new Error("Method not implemented.")
+        const tarea = this.obtenerTareaPorId(id)
+        if (!tarea) {
+            throw new Error("No existe una tarea con el ID ingresado.");
+        }
+        if (titulo) {
+            tarea.modificarTitulo(titulo);
+        }
+        if (descripcion) {
+            tarea.modificarDescripcion(descripcion);
+        }
+        if (completada !== undefined) {
+            tarea.modificarEstado(completada);
+        }
     }
 }
 
