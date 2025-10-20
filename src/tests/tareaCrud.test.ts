@@ -5,7 +5,6 @@ import { Tarea } from "../models/tarea";
 describe("Prueba TDD para la clase TaskCrud", () => {
 
 //TODO: 
-// Crear los dos objetos Tarea de prueba dentro del beforEach.
 // Hacer la implementacion minima VERDE.
 
     let tareaCrud:TareaCrudMock;
@@ -14,7 +13,6 @@ describe("Prueba TDD para la clase TaskCrud", () => {
     })
 
     test("Agregar nuevas tareas", () => {
-//ARREGLAR ESTE TEST
         // Act
         tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
         tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");

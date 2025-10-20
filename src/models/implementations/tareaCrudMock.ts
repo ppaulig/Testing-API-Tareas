@@ -2,7 +2,6 @@ import { Tarea } from "../tarea"
 import { TareaCrudInterface } from "../interfaces/tareaCrudInterface"
 
 export class TareaCrudMock implements TareaCrudInterface{
-// Atributos de instancia
     protected tareas:Tarea[]
     protected id:number
 

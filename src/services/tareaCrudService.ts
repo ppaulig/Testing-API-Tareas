@@ -1,7 +1,6 @@
 import { Tarea } from "../models/tarea";
 import { TareaCrudInterface } from "../models/interfaces/tareaCrudInterface";
 import TareaCrud from "../models/implementations/tareaCrudMock";
-import { T } from "vitest/dist/chunks/reporters.d.BFLkQcL6.js";
 
 class TareaService implements TareaCrudInterface {
 
