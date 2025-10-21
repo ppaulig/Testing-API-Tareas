@@ -9,12 +9,8 @@ export class TareaController {
             return res.status(400).json({ message: "Debe ingresar un ID para buscar la tarea." });
         }
 
-        if (isNaN(Number(id))){
-           return res.status(400).json({ message: "Debe ingresar un ID de tipo numerico."} );
-        }
-
         try {
-            const tarea = await TareaService.obtenerTareaPorId(Number(id));
+            const tarea = await TareaService.obtenerTareaPorId(id);
 
             if (!tarea){
                 return res.status(404).json({ message: "No existe una tarea con el ID ingresado."});
@@ -68,12 +64,8 @@ export class TareaController {
             return res.status(400).json({ message: "Debe ingresar un ID para eliminar la tarea." });
         }
 
-        if (isNaN(Number(id))){
-           return res.status(400).json({ message: "Debe ingresar un ID de tipo numerico."} );
-        }
-
         try {
-            TareaService.eliminarTarea(Number(id));
+            TareaService.eliminarTarea(id);
             res.status(200).json({ message: "Tarea eliminada correctamente" });
         } catch (err){
             if (err instanceof Error){
@@ -108,16 +100,12 @@ export class TareaController {
             return res.status(400).json({ message: "Debe ingresar un ID para modificar la tarea." });
         }
 
-        if (isNaN(Number(id))){
-           return res.status(400).json({ message: "Debe ingresar un ID de tipo numerico."} );
-        }
-
         if (!titulo && !descripcion && completada === undefined) {
             return res.status(400).json({ message: "Debe ingresar al menos un cambio para para modificar la tarea." });
         }
 
         try {
-            TareaService.modificarTarea(Number(id), titulo, descripcion, completada);
+            TareaService.modificarTarea(id, titulo, descripcion, completada);
             return res.status(200).json({ message: "Tarea modificada correctamente."});
         } catch (err){
             if (err instanceof Error){

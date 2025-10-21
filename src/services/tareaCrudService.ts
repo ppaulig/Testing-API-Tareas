@@ -8,7 +8,7 @@ class TareaService implements TareaCrudInterface {
         TareaCrud.agregarTarea(titulo, descripcion, completada);
     }
 
-    obtenerTareaPorId(id: number): Promise<Tarea | undefined> {
+    obtenerTareaPorId(id: string): Promise<Tarea | undefined> {
         return TareaCrud.obtenerTareaPorId(id);
     };
 
@@ -20,11 +20,11 @@ class TareaService implements TareaCrudInterface {
         return TareaCrud.obtenerTareas();
     }
 
-    eliminarTarea(id: number): void {
+    eliminarTarea(id: string): void {
         TareaCrud.eliminarTarea(id);
     }
 
-    modificarTarea(id: number, titulo?: string, descripcion?: string, completada?: boolean): void {
+    modificarTarea(id: string, titulo?: string, descripcion?: string, completada?: boolean): void {
         TareaCrud.modificarTarea(id, titulo, descripcion, completada);
     }
 

@@ -1,24 +1,20 @@
 export class Tarea {
 // Atributos de instancia
-    protected id = 0;
+    protected id = "";
     protected titulo:string;
     protected descripcion:string;
-    protected completada:boolean;
+    protected completada = false;
 
     constructor(titulo:string, descripcion:string, completada?:boolean){
         this.titulo = titulo;
         this.descripcion = descripcion
-        if (completada === undefined){
-            this.completada = false;
-        }
-        else {
+        if (completada !== undefined){
             this.completada = completada;
         }
-         // Si el usuario no indica el estado de la tarea, se predefine como false (incompleta).
     }
 
 // Metodos de instancia
-    obtenerId():number {
+    obtenerId():string {
         return this.id;
     }
     obtenerTitulo():string {
@@ -31,7 +27,7 @@ export class Tarea {
         return this.completada;
     }
 
-    establecerId(id:number){
+    establecerId(id:string){
         this.id = id;
     }
     modificarTitulo(titulo:string):void {
