@@ -10,12 +10,16 @@ export class TareaCrudMock implements TareaCrudInterface{
         this.ultimoId = 0
     }
 
-    obtenerTareaPorId(id: number): Tarea | undefined {
-        return this.tareas.find( (tarea:Tarea) => tarea.obtenerId() === id);
+    obtenerTareaPorId(id: number): Promise<Tarea | undefined> {
+        return new Promise<Tarea | undefined>((resolve) => {
+            resolve(this.tareas.find( (tarea:Tarea) => tarea.obtenerId() === id));
+        })  
     }
 
-    obtenerTareaPorTitulo(titulo: string): Tarea | undefined {
-        return this.tareas.find( (tarea:Tarea) => (tarea.obtenerTitulo()).toLowerCase() === titulo.toLowerCase());
+    obtenerTareaPorTitulo(titulo: string): Promise<Tarea | undefined> {
+        return new Promise<Tarea | undefined> ((resolve) => {
+            resolve(this.tareas.find( (tarea:Tarea) => (tarea.obtenerTitulo()).toLowerCase() === titulo.toLowerCase()));
+        }) 
     }
 
     agregarTarea(titulo:string, descripcion:string, completada?:boolean): void {
@@ -25,8 +29,10 @@ export class TareaCrudMock implements TareaCrudInterface{
         this.tareas.push(nuevaTarea);
     }
 
-    obtenerTareas(): Tarea[] {
-        return this.tareas;
+    obtenerTareas(): Promise<Tarea[]> {
+        return new Promise<Tarea[]>((resolve) => {
+            resolve(this.tareas);
+        })      
     }
 
     eliminarTarea(id: number): void {
@@ -38,7 +44,7 @@ export class TareaCrudMock implements TareaCrudInterface{
     }
 
     modificarTarea(id: number, titulo?: string, descripcion?: string, completada?: boolean): void {
-        const tarea = this.obtenerTareaPorId(id)
+        const tarea = this.tareas.find( (tarea:Tarea) => tarea.obtenerId() === id);
         if (!tarea) {
             throw new Error("No existe una tarea con el ID ingresado.");
         }

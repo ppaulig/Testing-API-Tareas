@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import TareaService from "../services/tareaCrudService";
 
 export class TareaController {
-    public obtenerTareaPorId(req:Request, res:Response){
+    public async obtenerTareaPorId(req:Request, res:Response){
         const id = req.params.id;
 
         if (!id){
@@ -14,7 +14,7 @@ export class TareaController {
         }
 
         try {
-            const tarea = TareaService.obtenerTareaPorId(Number(id));
+            const tarea = await TareaService.obtenerTareaPorId(Number(id));
 
             if (!tarea){
                 return res.status(404).json({ message: "No existe una tarea con el ID ingresado."});
@@ -28,7 +28,7 @@ export class TareaController {
         }
     }
 
-    public obtenerTareaPorTitulo(req:Request, res:Response){
+    public async obtenerTareaPorTitulo(req:Request, res:Response){
         const titulo = req.params.titulo;
 
         if (!titulo){
@@ -36,7 +36,7 @@ export class TareaController {
         }
 
         try {
-            const tarea = TareaService.obtenerTareaPorTitulo(titulo);
+            const tarea = await TareaService.obtenerTareaPorTitulo(titulo);
 
             if (!tarea){
                 return res.status(404).json({ message: "No existe una tarea con el titulo ingresado."});
@@ -50,9 +50,9 @@ export class TareaController {
         }
     }
 
-    public obtenerTareas(req:Request, res:Response){
+    public async obtenerTareas(req:Request, res:Response){
         try {
-            const tareas = TareaService.obtenerTareas();
+            const tareas = await TareaService.obtenerTareas();
             return res.status(200).json(tareas);
         } catch (err){
             if (err instanceof Error){
@@ -83,14 +83,14 @@ export class TareaController {
     }
 
     public agregarTarea(req:Request, res:Response){
-        const { titulo, descripcion, cumplida } = req.body;
+        const { titulo, descripcion, completada } = req.body;
 
         if (!titulo || !descripcion) {
             return res.status(400).json({ message: "Debe ingresar un titulo y una descripcion para crear la tarea." });
         }
 
         try {
-            TareaService.agregarTarea(titulo, descripcion, cumplida);
+            TareaService.agregarTarea(titulo, descripcion, completada);
             return res.status(201).json({ message: "Tarea creada correctamente."});
         } catch (err){
             if (err instanceof Error){
@@ -101,7 +101,8 @@ export class TareaController {
 
     public modificarTarea(req:Request, res:Response){
         const id = req.params.id;
-        const { titulo, descripcion, cumplida } = req.body;
+        const { titulo, descripcion, completada } = req.body;
+        console.log(typeof completada, completada);
 
         if (!id){
             return res.status(400).json({ message: "Debe ingresar un ID para modificar la tarea." });
@@ -111,12 +112,12 @@ export class TareaController {
            return res.status(400).json({ message: "Debe ingresar un ID de tipo numerico."} );
         }
 
-        if (!titulo && !descripcion && !cumplida) {
+        if (!titulo && !descripcion && completada === undefined) {
             return res.status(400).json({ message: "Debe ingresar al menos un cambio para para modificar la tarea." });
         }
 
         try {
-            TareaService.modificarTarea(Number(id), titulo, descripcion, cumplida);
+            TareaService.modificarTarea(Number(id), titulo, descripcion, completada);
             return res.status(200).json({ message: "Tarea modificada correctamente."});
         } catch (err){
             if (err instanceof Error){

@@ -8,15 +8,15 @@ class TareaService implements TareaCrudInterface {
         TareaCrud.agregarTarea(titulo, descripcion, completada);
     }
 
-    obtenerTareaPorId(id: number): Tarea | undefined {
+    obtenerTareaPorId(id: number): Promise<Tarea | undefined> {
         return TareaCrud.obtenerTareaPorId(id);
     };
 
-    obtenerTareaPorTitulo(titulo: string): Tarea | undefined {
+    obtenerTareaPorTitulo(titulo: string): Promise<Tarea | undefined> {
         return TareaCrud.obtenerTareaPorTitulo(titulo);
     };
 
-    obtenerTareas(): Tarea[] {
+    obtenerTareas(): Promise<Tarea[]> {
         return TareaCrud.obtenerTareas();
     }
 

@@ -8,10 +8,13 @@ export class Tarea {
     constructor(titulo:string, descripcion:string, completada?:boolean){
         this.titulo = titulo;
         this.descripcion = descripcion
-        if (completada){
+        if (completada === undefined){
+            this.completada = false;
+        }
+        else {
             this.completada = completada;
         }
-        this.completada = false; // Si el usuario no indica el estado de la tarea, se predefine como false (incompleta).
+         // Si el usuario no indica el estado de la tarea, se predefine como false (incompleta).
     }
 
 // Metodos de instancia

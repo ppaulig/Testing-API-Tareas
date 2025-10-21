@@ -14,7 +14,7 @@ class Server {
     }
 
     middlewares(){
-        this.app.use(express.json({limit: '150mb'}));
+        this.app.use(express.json());
         this.app.use( cors());
     }
 
