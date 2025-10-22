@@ -12,10 +12,6 @@ class TareaService implements TareaCrudInterface {
         return TareaCrud.obtenerTareaPorId(id);
     };
 
-    obtenerTareaPorTitulo(titulo: string): Promise<Tarea | undefined> {
-        return TareaCrud.obtenerTareaPorTitulo(titulo);
-    };
-
     obtenerTareas(): Promise<Tarea[]> {
         return TareaCrud.obtenerTareas();
     }

@@ -16,12 +16,6 @@ export class TareaCrudMock implements TareaCrudInterface{
         })  
     }
 
-    obtenerTareaPorTitulo(titulo: string): Promise<Tarea | undefined> {
-        return new Promise<Tarea | undefined> ((resolve) => {
-            resolve(this.tareas.find( (tarea:Tarea) => (tarea.obtenerTitulo()).toLowerCase() === titulo.toLowerCase()));
-        }) 
-    }
-
     agregarTarea(titulo:string, descripcion:string, completada?:boolean, id?:string): void {
         const nuevaTarea = new Tarea(titulo, descripcion, completada);
         this.ultimoId++;

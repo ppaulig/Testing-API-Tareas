@@ -1,6 +1,6 @@
 import { TareaCrudMock } from "../../models/implementations/tareaCrudMock";
 
-describe("Prueba TDD para el Modelo (mock de base de datos)", () => {
+describe("Tests TDD para el Modelo (mock de base de datos)", () => {
 
     let tareaCrud:TareaCrudMock;
     beforeEach(() => {
@@ -28,17 +28,6 @@ describe("Prueba TDD para el Modelo (mock de base de datos)", () => {
         expect(arregloTareas[0]!.obtenerTitulo()).toEqual("Ir al supermercado");
     })
 
-    test("Obtener tarea por el titulo", async () => {
-        // Arrange
-        tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
-        tareaCrud.agregarTarea("Limpiar la casa", "Arrancar limpiando desde el garage hasta el lavadero");
-        // Act
-        const tarea = await tareaCrud.obtenerTareaPorTitulo("Limpiar la casa");
-        // Assert
-        expect(tarea!.obtenerId()).toBe("2");
-        expect(tarea!.obtenerTitulo()).toEqual("Limpiar la casa");
-    })
-
     test("Eliminar tarea por id", async () => {
         // Arrange
         tareaCrud.agregarTarea("Ir al supermercado", "Comprar ingredientes para una pastafrola.");
@@ -60,8 +49,8 @@ describe("Prueba TDD para el Modelo (mock de base de datos)", () => {
         // Act
         tareaCrud.modificarTarea("1", "Nuevo titulo", "Nueva descripcion", true);
         // Assert
-        expect(await tareaCrud.obtenerTareaPorTitulo("Ir al supermercado")).toBeFalsy();
-        expect((await tareaCrud.obtenerTareaPorTitulo("Nuevo titulo"))!.obtenerId()).toBe("1");
         expect((await tareaCrud.obtenerTareaPorId("1"))!.obtenerTitulo()).toEqual("Nuevo titulo");
+        expect((await tareaCrud.obtenerTareaPorId("1"))!.obtenerDescripcion()).toEqual("Nueva descripcion");
+
     })
 })

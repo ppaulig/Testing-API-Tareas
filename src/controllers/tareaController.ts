@@ -24,28 +24,6 @@ export class TareaController {
         }
     }
 
-    public async obtenerTareaPorTitulo(req:Request, res:Response){
-        const titulo = req.params.titulo;
-
-        if (!titulo){
-            return res.status(400).json({ message: "Debe ingresar un titulo para buscar la tarea." });
-        }
-
-        try {
-            const tarea = await TareaService.obtenerTareaPorTitulo(titulo);
-
-            if (!tarea){
-                return res.status(404).json({ message: "No existe una tarea con el titulo ingresado."});
-            }
-    
-            return res.status(200).json(tarea);
-        } catch (err){
-            if (err instanceof Error){
-                return res.status(500).json({ message: "Ha ocurrido un problema al intentar buscar la tarea.", error: err.message });
-            }
-        }
-    }
-
     public async obtenerTareas(req:Request, res:Response){
         try {
             const tareas = await TareaService.obtenerTareas();
