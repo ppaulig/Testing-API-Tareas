@@ -1,4 +1,4 @@
-# API de Tareas — Proyecto de Testing 🧪
+# 🧪 API de Tareas — Proyecto de Testing
 
 Este proyecto es una API simple escrita en **TypeScript**, diseñada siguiendo el ciclo de desarrollo TDD (Testing Driven Development).
 Primero se implementaron tests unitarios sobre el modelo, y luego tests de integración sobre los endpoints.
