@@ -3,7 +3,7 @@
 Este proyecto es una API simple escrita en **TypeScript**, diseñada siguiendo el ciclo de desarrollo TDD (Testing Driven Development).
 Primero se implementaron tests unitarios sobre el modelo, y luego tests de integración sobre los endpoints.
 
-El objetivo es aplicar los tipos de **tests** vistos en la materia Programación IV —unitarios e integrales— utilizando Jest y SuperTest, buscando alcanzar **más del 80 % de cobertura** y asegurar el correcto funcionamiento de la API.
+El objetivo es aplicar los tipos de **tests** vistos en la materia Programación IV (unitarios e integrales) utilizando Jest y SuperTest, buscando alcanzar **más del 80 % de cobertura** y asegurar el correcto funcionamiento de la API.
 
 La API permite crear, modificar, eliminar y obtener tareas, siguiendo una estructura modular basada en controladores, servicios y modelos.
 
@@ -16,7 +16,7 @@ La API permite crear, modificar, eliminar y obtener tareas, siguiendo una estruc
 
 
 ## Modelos
-### ⁠𖹭 Tarea
+### ⁠Tarea
 Representa una tarea individual con atributos básicos:
 - id: generado internamente.
 - titulo: nombre descriptivo.
@@ -26,7 +26,7 @@ Representa una tarea individual con atributos básicos:
 Incluye métodos para obtener y modificar estos atributos de forma controlada.
 
 
-### ⁠𖹭 TareaCrudInterface
+### ⁠TareaCrudInterface
 Define las operaciones CRUD que cualquier implementación de modelo debe cumplir:
 - agregarTarea()
 - obtenerTareas()
@@ -34,11 +34,11 @@ Define las operaciones CRUD que cualquier implementación de modelo debe cumplir
 - eliminarTarea()
 - modificarTarea()
 
-### ⁠𖹭 TareaCrudMock
+### ⁠TareaCrudMock
 Implementación en memoria del CRUD, que simula una base de datos.  
 
 ## Servicios
-### ⁠𖹭 TareaCrudService
+### ⁠TareaCrudService
 Actúa como intermediario entre los controladores y el modelo.  
 Implementa la interfaz `TareaCrudInterface` y delega las operaciones al mock del CRUD.  
 Permite desacoplar la lógica de negocio del acceso a datos.
@@ -46,7 +46,7 @@ Permite desacoplar la lógica de negocio del acceso a datos.
 
 ## Controladores
 
-### ⁠𖹭 TareaController
+### ⁠TareaController
 Gestiona las solicitudes HTTP:
 - **GET /** → Lista todas las tareas.  
 - **GET /:id** → Busca una tarea por ID.  
@@ -57,12 +57,12 @@ Gestiona las solicitudes HTTP:
 
 ## Tests
 
-### ⁠𖹭 tareaCrudMock.test.ts
+### ⁠tareaCrudMock.test.ts
 Pruebas **unitarias** del modelo `TareaCrudMock` desarrolladas con un ciclo TDD.  
 Se verifican las operaciones CRUD básicas:
 - Crear, obtener, modificar y eliminar tareas.
 
-### ⁠𖹭 tareaEndpoints.test.ts
+### ⁠tareaEndpoints.test.ts
 Pruebas **de integración** sobre las rutas de Express.  
 Utiliza supertest y mocks de Jest para validar el comportamiento de la API completa:
 - Estados HTTP correctos.
